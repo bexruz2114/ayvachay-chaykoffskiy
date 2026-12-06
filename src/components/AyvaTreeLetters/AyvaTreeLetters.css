@@ -1,0 +1,356 @@
+.ayva-world {
+  position: relative;
+  min-height: 100dvh;
+  padding: 32px 14px 56px;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(250, 204, 21, 0.16), transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.1), transparent 40%),
+    linear-gradient(180deg, #061711 0%, #0b261c 55%, #05120d 100%);
+  color: #ffffff;
+  overflow: hidden;
+  border-radius: 26px;
+  margin: 14px 10px;
+  border: 1px solid rgba(253, 224, 71, 0.24);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+}
+
+.ayva-top-banner {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 20px;
+}
+
+.ayva-mega-title {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 6vw, 52px);
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fef9c3 0%, #facc15 55%, #d97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.35));
+}
+
+.ayva-top-sub {
+  margin: 0 auto 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(236, 253, 245, 0.88);
+}
+
+.ayva-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.12);
+  border: 1px solid rgba(250, 204, 21, 0.42);
+  color: #fde047;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* ARCHA SAHNASI + TARGET ZOOM */
+.ayva-stage-wrap {
+  position: relative;
+  z-index: 4;
+  max-width: 900px;
+  margin: 0 auto 24px;
+  background: rgba(3, 12, 9, 0.65);
+  border: 1px solid rgba(253, 224, 71, 0.2);
+  border-radius: 24px;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.ayva-zoom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #fde68a;
+}
+
+.ayva-zoom-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ayva-zoom-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(253, 224, 71, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ayva-zoom-reset {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ayva-tree-viewport {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.08), transparent 55%),
+    radial-gradient(circle at 50% 42%, rgba(22, 163, 74, 0.16), rgba(3, 12, 9, 0.96) 78%);
+  user-select: none;
+}
+
+.ayva-tree-scale-box {
+  position: relative;
+  width: 380px;
+  height: 460px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.ayva-svg-tree {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.6));
+}
+
+@keyframes ayvaBulbBlink {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+.ayva-dynamic-bulb {
+  position: absolute;
+  z-index: 6;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: ayvaBulbBlink 1.7s ease-in-out infinite;
+}
+
+/* ARCHAGA OSILGAN MAKTUB-KONVERTLAR */
+.ayva-hang-letter {
+  position: absolute;
+  z-index: 8;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 96px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(254, 240, 138, 0.8);
+  background: linear-gradient(145deg, #b91c1c, #7f1d1d);
+  color: #fef9c3;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ayva-hang-letter:nth-child(even) {
+  background: linear-gradient(145deg, #ca8a04, #854d0e);
+  color: #fffbeb;
+}
+
+.ayva-hang-letter:hover,
+.ayva-hang-letter.focused {
+  border-color: #ffffff;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.9);
+  z-index: 14;
+}
+
+/* 00:00 DA SARIQ NURGA AYLANIB OSMONGA UCHISH */
+.ayva-hang-letter.ascending,
+.ayva-scroll-card.ascending {
+  background: radial-gradient(circle, #fef9c3 0%, #facc15 55%, #eab308 100%) !important;
+  color: #261600 !important;
+  border-color: #fef08a !important;
+  box-shadow: 0 0 28px rgba(250, 204, 21, 0.95), 0 0 60px rgba(234, 179, 8, 0.85) !important;
+  animation: ayvaLightFly 5.8s ease-in forwards !important;
+}
+
+@keyframes ayvaLightFly {
+  0% {
+    opacity: 1;
+    filter: brightness(1.15);
+  }
+  20% {
+    opacity: 1;
+    filter: brightness(1.8);
+  }
+  100% {
+    transform: translate(-50%, -520px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* OCHILGAN MAKTUB VARAQASI */
+.ayva-open-letter {
+  margin-top: 12px;
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(254, 249, 195, 0.12), rgba(250, 204, 21, 0.05));
+  border: 1px solid rgba(250, 204, 21, 0.42);
+}
+
+.ayva-open-letter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fde047;
+  margin-bottom: 6px;
+}
+
+.ayva-open-letter-body {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.ayva-open-letter-foot {
+  font-size: 11px;
+  color: #fde68a;
+}
+
+/* FORMA VA MAKTUB VARAQLARI */
+.ayva-form-box {
+  max-width: 760px;
+  margin: 0 auto 22px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ayva-input,
+.ayva-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(4, 15, 11, 0.86);
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+}
+
+.ayva-input:focus,
+.ayva-textarea:focus {
+  border-color: #facc15;
+}
+
+.ayva-form-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ayva-submit-btn {
+  padding: 11px 18px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color: #16241a;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ayva-letters-grid {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.ayva-scroll-card {
+  position: relative;
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(255, 251, 235, 0.1), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(253, 224, 71, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ayva-scroll-card:hover {
+  transform: translateY(-2px);
+  border-color: #facc15;
+}
+
+.ayva-scroll-seal {
+  font-size: 12px;
+  font-weight: 800;
+  color: #fde047;
+  margin-bottom: 6px;
+}
+
+.ayva-scroll-text {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #f8fafc;
+}
+
+.ayva-scroll-timer {
+  padding-top: 8px;
+  border-top: 1px dashed rgba(253, 224, 71, 0.28);
+  font-size: 11px;
+  color: #fde68a;
+}
+
+.ayva-fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}

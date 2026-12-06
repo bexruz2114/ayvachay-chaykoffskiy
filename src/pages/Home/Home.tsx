@@ -9,6 +9,7 @@ import Gallery from '../../components/Gallery/Gallery';
 import ContactSection from '../../components/ContactSection/ContactSection';
 import Footer from '../../components/Footer/Footer';
 import SearchBar from '../../components/SearchBar/SearchBar';
+import FeedbackWidget from '../../components/FeedbackWidget/FeedbackWidget';
 
 import { useLanguage } from '../../context/LanguageContext';
 import { products, categories } from '../../data/menuData';
@@ -287,6 +288,9 @@ export default function Home() {
 
       {/* FOOTER */}
       <Footer />
+
+      {/* CUSTOMER FEEDBACK */}
+      <FeedbackWidget />
 
     </div>
   );

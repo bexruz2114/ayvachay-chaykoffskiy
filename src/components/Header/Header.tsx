@@ -56,16 +56,16 @@ export default function Header({ onSearchClick }: HeaderProps) {
     };
   }, [isMobileMenuOpen]);
 
-  const scrollToSection = (categoryId: string) => {
+  const scrollToSection = (sectionId: string) => {
     setIsMobileMenuOpen(false);
 
     if (location.pathname !== '/') {
-      window.location.href = `/#${categoryId}`;
+      window.location.href = `/#${sectionId}`;
       return;
     }
 
     window.setTimeout(() => {
-      const el = document.getElementById(categoryId);
+      const el = document.getElementById(sectionId);
       if (el) {
         const y = el.getBoundingClientRect().top + window.scrollY - 84;
         window.scrollTo({ top: y, behavior: 'smooth' });
@@ -77,24 +77,46 @@ export default function Header({ onSearchClick }: HeaderProps) {
     <>
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'py-2.5 px-3 sm:px-6'
-            : 'py-4 px-3 sm:px-6'
+          isScrolled ? 'py-3 px-3 sm:px-6' : 'py-4 px-3 sm:px-6'
         }`}
       >
         <div
-          className={`max-w-7xl mx-auto rounded-2xl transition-all duration-300 ${
+          className={`winter-frost-card relative max-w-7xl mx-auto rounded-2xl transition-all duration-300 ${
             isScrolled
-              ? 'bg-[#133B27]/95 backdrop-blur-xl border border-white/15 shadow-2xl px-4 py-2'
-              : 'bg-[#133B27]/75 backdrop-blur-md border border-white/10 px-4 py-2.5'
+              ? 'backdrop-blur-xl border border-sky-100/35 px-4 py-2'
+              : 'backdrop-blur-md border border-sky-100/25 px-4 py-2.5'
           }`}
         >
-          <div className="flex items-center justify-between gap-3">
+          {/* PANEL USTIGA QO'NIB TURGAN QOR UYUMI */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-[9px] inset-x-3 sm:inset-x-5 z-20 overflow-visible"
+          >
+            <svg
+              viewBox="0 0 1200 26"
+              preserveAspectRatio="none"
+              className="w-full h-[14px] sm:h-[17px] block drop-shadow-[0_3px_5px_rgba(8,47,73,0.35)]"
+            >
+              <defs>
+                <linearGradient id="headerSnowCap" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="65%" stopColor="#E0F2FE" />
+                  <stop offset="100%" stopColor="#BAE6FD" />
+                </linearGradient>
+              </defs>
+              <path
+                fill="url(#headerSnowCap)"
+                d="M16,13 C55,2 115,2 165,10 C215,17 265,3 330,4 C395,5 445,17 510,9 C575,1 640,2 705,11 C765,18 820,3 890,4 C960,5 1010,16 1075,9 C1125,3 1165,5 1188,13 C1194,16 1188,19 1175,18 C1130,15 1090,22 1045,17 C995,12 940,23 885,17 C830,12 775,22 715,17 C655,12 595,22 535,16 C475,11 415,22 355,17 C295,12 235,22 175,16 C115,11 60,21 24,18 C12,17 10,15 16,13 Z"
+              />
+            </svg>
+          </div>
+
+          <div className="relative z-10 flex items-center justify-between gap-3">
             <Link
               to="/"
               className="flex items-center gap-3 min-w-0 focus:outline-none"
             >
-              <div className="w-10 h-10 rounded-xl overflow-hidden bg-white/10 border border-amber-300/30 shrink-0">
+              <div className="w-10 h-10 rounded-xl overflow-hidden bg-white/10 border border-amber-300/40 shrink-0">
                 <img
                   src={img1}
                   alt="AYVACHAYKOFFSKIY"
@@ -102,9 +124,15 @@ export default function Header({ onSearchClick }: HeaderProps) {
                 />
               </div>
 
-              <span className="text-white font-bold text-sm sm:text-base tracking-wider truncate">
-                AYVACHAYKOFFSKIY
-              </span>
+              <div className="min-w-0">
+                <span className="block text-white font-bold text-sm sm:text-base tracking-wider truncate">
+                  AYVACHAYKOFFSKIY
+                </span>
+                <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.2em] text-amber-300/90 uppercase">
+                  <span>❄</span>
+                  <span>WINTER 2026</span>
+                </span>
+              </div>
             </Link>
 
             <div className="flex items-center gap-2 shrink-0">
@@ -175,7 +203,7 @@ export default function Header({ onSearchClick }: HeaderProps) {
 
       <aside
         aria-hidden={!isMobileMenuOpen}
-        className={`fixed top-0 right-0 z-50 h-dvh w-[84vw] max-w-[330px] bg-[#133B27] text-white border-l border-white/10 shadow-2xl overflow-y-auto overscroll-contain touch-pan-y will-change-transform transition-transform duration-300 ease-out ${
+        className={`fixed top-0 right-0 z-50 h-dvh w-[84vw] max-w-[330px] bg-[#133B27] text-white border-l border-amber-300/20 shadow-2xl overflow-y-auto overscroll-contain touch-pan-y will-change-transform transition-transform duration-300 ease-out ${
           isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -183,7 +211,7 @@ export default function Header({ onSearchClick }: HeaderProps) {
           <div>
             <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl overflow-hidden bg-white/10 border border-amber-300/30 shrink-0">
+                <div className="w-10 h-10 rounded-xl overflow-hidden bg-white/10 border border-amber-300/35 shrink-0">
                   <img
                     src={img1}
                     alt="AYVACHAY"
@@ -195,7 +223,7 @@ export default function Header({ onSearchClick }: HeaderProps) {
                     AYVACHAY
                   </div>
                   <div className="text-[11px] text-amber-300 tracking-widest uppercase truncate">
-                    CHAYKOFFSKIY
+                    ❄ WINTER 2026
                   </div>
                 </div>
               </div>
@@ -213,7 +241,7 @@ export default function Header({ onSearchClick }: HeaderProps) {
             <Link
               to="/"
               onClick={() => setIsMobileMenuOpen(false)}
-              className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold mb-4 transition-colors ${
+              className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold mb-2 transition-colors ${
                 location.pathname === '/'
                   ? 'bg-amber-400 text-[#133B27]'
                   : 'bg-white/10 text-white hover:bg-white/15'
@@ -225,6 +253,18 @@ export default function Header({ onSearchClick }: HeaderProps) {
               </span>
               <ChevronRight className="w-4 h-4 opacity-70" />
             </Link>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection('ayva-tree-letters')}
+              className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold mb-4 bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-300/35 transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-3">
+                <span>🎄</span>
+                <span>{t('Archadagi maktublar', 'Письма на ёлке')}</span>
+              </span>
+              <ChevronRight className="w-4 h-4 opacity-80" />
+            </button>
 
             <nav className="space-y-1">
               {categories.map((category) => (

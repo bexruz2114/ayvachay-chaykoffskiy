@@ -90,14 +90,20 @@ export default function ContactSection() {
                 </svg>
                 Instagram
               </a>
+
               <a
                 href={(cafeInfo as any).telegram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-5 py-3 bg-[#2481cc] text-white rounded-xl font-medium hover:shadow-lg transition-all hover:scale-105"
               >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.245c.115-.2.174-.36.154-.44-.04-.11-.162-.144-.34-.088l-8.085 3.095c-.34.116-.46.22-.46.395 0 .16.16.32.45.47l1.9.95 4.444-3.533c.19-.16.33-.19.37-.06.04.12.01.25-.12.42l-3.36 4.087 1.03 2.048c.252.51.613.76.99.76.364 0 .706-.198.887-.47l2.342-3.494c.23-.344.407-.762.54-1.26.138-.512.206-.98.206-1.4z"/>
+                <svg
+                  className="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M21.944 4.667a1.5 1.5 0 0 0-1.62-.243L3.16 11.045a1.5 1.5 0 0 0 .113 2.83l4.12 1.326 1.56 4.992a1.5 1.5 0 0 0 2.576.535l2.256-2.435 4.245 3.12a1.5 1.5 0 0 0 2.366-.928l2.92-14.25a1.5 1.5 0 0 0-.499-1.467ZM9.74 14.37l8.21-7.42-6.59 8.79-.32 3.19-1.3-4.56Z" />
                 </svg>
                 Telegram
               </a>

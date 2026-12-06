@@ -13,6 +13,13 @@ export default function Footer() {
   const mainTitle = brandParts[0] || cafeInfo.name;
   const subTitle = brandParts[1] || '';
 
+  const infoWithSocials = cafeInfo as typeof cafeInfo & {
+    instagram?: string;
+    telegram?: string;
+  };
+  const instagramUrl = infoWithSocials.instagram || 'https://instagram.com';
+  const telegramUrl = infoWithSocials.telegram || 'https://t.me';
+
   const quickLinks = [
     { href: '#drinks', label: t('Ichimliklar', 'Напитки') },
     { href: '#soups', label: t("Sho'rvalar", 'Супы') },
@@ -22,13 +29,20 @@ export default function Footer() {
 
   return (
     <footer className="relative bg-gradient-to-b from-[#15412C] via-[#113624] to-[#0B2318] text-white border-t border-white/10 overflow-hidden">
-      {/* YUHQORI NOZIK TILLARANG CHIZIQ */}
+      {/* YUQORI NOZIK TILLARANG CHIZIQ */}
       <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-amber-400/70 to-transparent" />
 
-      {/* MAYIN YORUG'LIK FONDA */}
+      {/* MAYIN YORUG'LIK FONDA VA QISHKI BEZAKLAR */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -top-24 left-1/4 w-64 h-64 rounded-full bg-amber-400/8 blur-3xl" />
         <div className="absolute -bottom-24 right-1/5 w-72 h-72 rounded-full bg-emerald-300/8 blur-3xl" />
+
+        <div className="absolute top-5 right-8 pointer-events-none text-white/15 text-3xl select-none">
+          ❄
+        </div>
+        <div className="absolute top-16 right-20 pointer-events-none text-amber-300/20 text-xl select-none">
+          ✦
+        </div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
@@ -99,7 +113,7 @@ export default function Footer() {
 
               <div className="flex items-center gap-2.5 pt-1.5">
                 <a
-                  href={cafeInfo.instagram}
+                  href={instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-xl bg-white/8 hover:bg-amber-400 text-white hover:text-[#0B2318] border border-white/10 flex items-center justify-center transition-all duration-200 active:scale-95"
@@ -111,7 +125,7 @@ export default function Footer() {
                 </a>
 
                 <a
-                  href={cafeInfo.telegram}
+                  href={telegramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-xl bg-white/8 hover:bg-amber-400 text-white hover:text-[#0B2318] border border-white/10 flex items-center justify-center transition-all duration-200 active:scale-95"

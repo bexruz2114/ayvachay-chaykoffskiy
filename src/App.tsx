@@ -12,6 +12,11 @@ import { useLayoutEffect } from 'react';
 import Home from './pages/Home/Home';
 import ProductDetails from './pages/ProductDetails/ProductDetails';
 
+import WinterEffects from './components/WinterEffects/WinterEffects';
+import { AyvaTreeLetters } from './components/AyvaTreeLetters/AyvaTreeLetters';
+
+import './winter.css';
+
 function ScrollManager() {
   const { pathname } = useLocation();
   const navigationType = useNavigationType();
@@ -41,8 +46,18 @@ export default function App() {
       <BrowserRouter>
         <ScrollManager />
 
+        <WinterEffects />
+
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route
+            path="/"
+            element={
+              <>
+                <Home />
+                <AyvaTreeLetters />
+              </>
+            }
+          />
           <Route path="/product/:id" element={<ProductDetails />} />
         </Routes>
       </BrowserRouter>

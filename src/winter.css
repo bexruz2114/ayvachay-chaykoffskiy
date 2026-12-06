@@ -1,0 +1,132 @@
+/* ==========================================================================
+   WINTER SEASON 2026 — FROSTED MENU + EDGE SNOW + ICE FEEDBACK
+   ========================================================================== */
+
+.winter-effects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.winter-snowflake {
+  position: absolute;
+  top: -10%;
+  color: rgba(240, 249, 255, 0.92);
+  text-shadow: 0 0 10px rgba(186, 230, 253, 0.65);
+  user-select: none;
+  line-height: 1;
+  will-change: transform;
+  animation-name: winter-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.winter-sparkle--gold {
+  color: rgba(252, 211, 77, 0.9);
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
+}
+
+@keyframes winter-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(20px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-16px, 112vh, 0) rotate(360deg);
+  }
+}
+
+/* Yashil fonning chekkalarida qor/muz to'planishi */
+.green-edge-snow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 18px 0 34px -14px rgba(224, 242, 254, 0.28),
+    inset -18px 0 34px -14px rgba(224, 242, 254, 0.28),
+    inset 0 14px 28px -12px rgba(240, 249, 255, 0.22);
+}
+
+/* Header va Badge uchun qishki shisha */
+.winter-frost-card {
+  background: linear-gradient(
+    135deg,
+    rgba(19, 59, 39, 0.92) 0%,
+    rgba(15, 48, 32, 0.88) 55%,
+    rgba(22, 68, 45, 0.92) 100%
+  );
+  box-shadow:
+    0 12px 32px -8px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 0 rgba(224, 242, 254, 0.35),
+    inset 0 0 24px rgba(186, 230, 253, 0.08);
+}
+
+.winter-badge {
+  background: linear-gradient(
+    90deg,
+    rgba(11, 36, 24, 0.85) 0%,
+    rgba(24, 74, 49, 0.85) 50%,
+    rgba(11, 36, 24, 0.85) 100%
+  );
+  box-shadow:
+    0 8px 24px -6px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(186, 230, 253, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Menyu kartochkalari va bo'limlari uchun muz rangi */
+.ice-menu-card {
+  background: linear-gradient(
+    165deg,
+    rgba(240, 249, 255, 0.95) 0%,
+    rgba(224, 242, 254, 0.9) 55%,
+    rgba(207, 236, 252, 0.92) 100%
+  ) !important;
+  border-color: rgba(186, 230, 253, 0.85) !important;
+  box-shadow:
+    0 10px 26px -8px rgba(14, 116, 144, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 18px rgba(186, 230, 253, 0.35) !important;
+}
+
+.ice-menu-card:hover {
+  border-color: rgba(125, 211, 252, 0.95) !important;
+  box-shadow:
+    0 14px 30px -8px rgba(14, 116, 144, 0.24),
+    inset 0 1.5px 0 #ffffff,
+    inset 0 0 22px rgba(186, 230, 253, 0.5) !important;
+}
+
+/* Fikr bildirish tugmasi — muz rangida va yaqqol ko'rinadigan */
+.ice-feedback-btn {
+  background: linear-gradient(
+    145deg,
+    rgba(240, 249, 255, 0.96) 0%,
+    rgba(186, 230, 253, 0.9) 52%,
+    rgba(125, 211, 252, 0.88) 100%
+  );
+  color: #082f49;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 12px 28px -4px rgba(14, 116, 144, 0.55),
+    0 0 24px rgba(186, 230, 253, 0.8),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 8px rgba(56, 189, 248, 0.35);
+}
+
+.ice-feedback-btn:hover:not(:disabled) {
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    rgba(224, 242, 254, 0.98) 55%,
+    rgba(186, 230, 253, 0.95) 100%
+  );
+  box-shadow:
+    0 14px 32px -4px rgba(14, 116, 144, 0.65),
+    0 0 30px rgba(224, 242, 254, 0.95),
+    inset 0 2px 4px #ffffff;
+}
